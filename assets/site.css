@@ -2,6 +2,8 @@
    Idea: English stands on a line, Hindi hangs from it. The saffron line carries the logo,
    the homepage headline, the five steps and the partner section. Use it for those only. */
 
+@font-face{font-family:"Anek Latin";src:url("fonts/anek-latin.woff2") format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap}
+@font-face{font-family:"Anek Devanagari";src:url("fonts/anek-devanagari.woff2") format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0900-097F,U+200C-200D,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
 
 :root{
   color-scheme:light;
@@ -313,17 +315,3 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--saffron);outline
 .jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .jump a{padding:9px 16px;border:1px solid #8C8795;border-radius:var(--r);color:var(--ink);text-decoration:none;font-weight:500;font-size:1rem}
 .jump a:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
-
-/* text covers and pages without a photograph */
-.cover.txt{aspect-ratio:4/5;background:var(--red);color:#fff;padding:12% 9%}
-.igs li:nth-child(3n+2) .cover.txt{background:var(--ink)}
-.igs li:nth-child(3n) .cover.txt{background:var(--saffron);color:var(--ink)}
-.cover.txt b{display:block;font-size:clamp(1.15rem,2.7vw,2.3rem);line-height:1.35;font-weight:700}
-.cover.txt .play{background:#fff;color:var(--red-deep)}
-.igs a:hover .cover.txt .play{background:var(--glow)}
-.prog{border-top:2px solid var(--ink);padding-top:18px}
-.progs .prog.prog{grid-column:span 6}.progs .prog.prog:last-child{grid-column:span 12}
-@media(max-width:600px){.progs .prog.prog{grid-column:span 12}}
-.detail:not(:has(figure)),.split:has(>:only-child){grid-template-columns:minmax(0,1fr)}
-.split figure img{aspect-ratio:4/3;object-fit:cover}
-.hero .hang img{object-position:50% 50%}
