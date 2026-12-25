@@ -1,0 +1,26 @@
+name: Unpack uploaded website
+# Upload a website .zip to the main folder and this puts its files in place.
+on:
+  push:
+    branches: [main]
+    paths: ['*.zip', '.github/workflows/unpack.yml']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          z=$(find . -maxdepth 1 -name '*.zip' | head -1)
+          [ -n "$z" ] || exit 0
+          mkdir /tmp/site
+          unzip -q "$z" -d /tmp/site
+          src=$(dirname "$(find /tmp/site -name index.html | head -1)")
+          cp -r "$src"/. .
+          rm "$z"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Unpack uploaded website"
+          git push
