@@ -292,7 +292,7 @@ h3.big{font-size:clamp(1.7rem,2.8vw,2.5rem)}
 .people.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .group{margin:clamp(40px,5vw,64px) 0 24px;padding-top:16px;border-top:2px solid var(--ink)}
 .head+.group{margin-top:0}
-.face{width:min(100%,260px);aspect-ratio:1;overflow:hidden;overflow:clip;border-radius:var(--r);background:#fff;margin-bottom:14px}
+.face{width:min(100%,260px);aspect-ratio:1;min-height:0;overflow:hidden;overflow:clip;border-radius:var(--r);background:#fff;margin-bottom:14px}
 .face img{max-width:none;width:100%}
 .two .person{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px;align-items:center}
 .two .face{margin:0}
