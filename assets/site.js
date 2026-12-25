@@ -171,6 +171,20 @@
     });
   });
 
+  // Team: each group waits until it is on screen, then its line draws and its photographs hang from it, once.
+  const hang = $$('[data-hang]');
+  if (hang.length && !calm.matches && 'IntersectionObserver' in window) {
+    const see = new IntersectionObserver((list) => list.forEach(({ isIntersecting, target }) => {
+      if (!isIntersecting) return;
+      see.unobserve(target);
+      target.classList.remove('wait'); target.previousElementSibling.classList.remove('wait');
+    }), { threshold: .08 });
+    hang.forEach((g) => {
+      [...g.children].forEach((p, i) => p.style.setProperty('--i', i % 4 + (i > 3 ? 2 : 0)));
+      g.classList.add('wait'); g.previousElementSibling.classList.add('wait'); see.observe(g);
+    });
+  }
+
   $$('[data-print]').forEach((b) => b.addEventListener('click', () => print()));
   setLang(isHi() ? 'hi' : 'en');
 }
